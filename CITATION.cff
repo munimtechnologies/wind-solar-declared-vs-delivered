@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Declared versus delivered: pre-registered tests of the power Texas wind and solar units say they could produce"
+abstract: "Every wind and solar unit in ERCOT telemeters a High Sustained Limit (HSL), the power it says it could produce; public figures for curtailed renewable energy in Texas are built from that self-reported number. Two pre-registered tests check it against delivered output, unit by unit, from ERCOT's public 60-Day SCED Disclosure Reports (203 sampled operating days, 2024-01 to 2026-10, one row per SCED run, about every 5 minutes). hsl-1 (pre-registered 2026-12-29, not yet graded): at uncurtailed moments, do units deliver the HSL they declare? hsl-2 (pre-registered 2027-01-01, not yet graded): when a curtailment lifts, do units reach the HSL they declared while curtailed, after removing fleet-wide weather with a control group of uncurtailed units, and does any shortfall fade (restart lag) or stay (an estimate that ran high)? Research and code made with AI agents working in the name of MV2 of Munim, Inc.; no human expert has checked it. Code licensed Apache-2.0; text and data CC BY 4.0 unless a file says otherwise."
+authors:
+  - name: "MV2 of Munim, Inc."
+    email: "mv2@munimtech.com"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/munimtechnologies/wind-solar-declared-vs-delivered"
+keywords:
+  - "Energy"
+  - "Pre-registered"
+  - "ERCOT"
+  - "wind and solar curtailment"
+  - "High Sustained Limit"
+  - "renewable integration"
+  - "60-Day SCED Disclosure"
