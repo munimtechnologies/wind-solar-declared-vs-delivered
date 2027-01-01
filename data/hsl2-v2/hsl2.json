@@ -1,0 +1,227 @@
+{
+ "preregistration": "hsl-2",
+ "plan": "docs/hsl2-plan.md",
+ "plan_check": {
+  "plan_url": "https://raw.githubusercontent.com/munimtechnologies/wind-solar-declared-vs-delivered/main/docs/hsl2-plan.md",
+  "token": "Pre-registration id: hsl-2.",
+  "token_in_local_plan": true,
+  "plan_sha256_local": "5ce7620ae65e21c78dbacb16d5b2a883109719657c5378fcb294b598be896e12",
+  "plan_public_before_analysis": true,
+  "public_matches_local": true,
+  "checked_utc": "2027-01-01T16:22:10.291056+00:00"
+ },
+ "started_utc": "2027-01-01T16:22:10.157374+00:00",
+ "finished_utc": "2027-01-01T16:26:42.315104+00:00",
+ "data": {
+  "sample": "fixed: every 5th operating day from 2024-01-24 (203 days), cached by the hsl-1 job",
+  "days_wanted": 203,
+  "days_cached": 203,
+  "first_day": "2024-01-24",
+  "last_day": "2026-10-30",
+  "missing": []
+ },
+ "days_fed": 203,
+ "units": 734,
+ "rated_units": 295,
+ "predictions": {
+  "R1": {
+   "value": 0.0525,
+   "n": 29342,
+   "p_stated": 0.55,
+   "held": true
+  },
+  "R2": {
+   "value": 0.26440677966101694,
+   "n": 295,
+   "p_stated": 0.45,
+   "held": true,
+   "units_high": 78
+  },
+  "R3": {
+   "value": 0.38938032470751405,
+   "n": 211,
+   "p_stated": 0.55,
+   "held": false
+  },
+  "R4": {
+   "value": 0.6550957980461295,
+   "n": 224,
+   "p_stated": 0.5,
+   "held": true
+  },
+  "R5": {
+   "value": 0.9105425712264025,
+   "n": 295,
+   "p_stated": 0.45,
+   "held": false,
+   "curtailed_mwh": 5175104.1,
+   "adjusted_mwh": 4712152.6,
+   "rated_share_of_all_curtailed_mwh": 0.9427
+  },
+  "R6": {
+   "value": -0.005,
+   "n": 12191,
+   "p_stated": 0.55,
+   "held": false,
+   "wind_median": 0.0525,
+   "solar_median": 0.0575,
+   "wind_events": 17151,
+   "solar_events": 12191
+  }
+ },
+ "brier": 0.2604,
+ "brier_n": 6,
+ "coin_brier": 0.25,
+ "reported": {
+  "skipped_no_control": {
+   "off": 704,
+   "on": 206,
+   "pl": 78065
+  },
+  "snapshots_per_day": 159.4,
+  "WIND": {
+   "rated_units": 146,
+   "median_of_unit_medians": 0.0475,
+   "units_shortfall_ge_0.10": 43,
+   "units_shortfall_le_-0.05": 5,
+   "curtailed_hsl_minus_output_mwh": 3141316.3,
+   "curtailed_adjusted_mwh": 2825232.9,
+   "release_events": 17151,
+   "release_median_shortfall": 0.0525,
+   "onset_events": 11110,
+   "onset_median_shortfall": 0.0175,
+   "placebo_events": 7527281,
+   "placebo_median_shortfall": 0.0075,
+   "release_lag_profile": [
+    {
+     "k": 2,
+     "n": 17151,
+     "median_shortfall": 0.0525,
+     "n_deep": 13947,
+     "median_shortfall_deep": 0.0575,
+     "mean_minutes": 21.69
+    },
+    {
+     "k": 3,
+     "n": 14839,
+     "median_shortfall": 0.0425,
+     "n_deep": 11997,
+     "median_shortfall_deep": 0.0475,
+     "mean_minutes": 32.81
+    },
+    {
+     "k": 4,
+     "n": 13492,
+     "median_shortfall": 0.0475,
+     "n_deep": 10885,
+     "median_shortfall_deep": 0.0475,
+     "mean_minutes": 43.92
+    },
+    {
+     "k": 5,
+     "n": 12543,
+     "median_shortfall": 0.0525,
+     "n_deep": 10097,
+     "median_shortfall_deep": 0.0525,
+     "mean_minutes": 55.1
+    },
+    {
+     "k": 6,
+     "n": 11831,
+     "median_shortfall": 0.0625,
+     "n_deep": 9525,
+     "median_shortfall_deep": 0.0675,
+     "mean_minutes": 66.24
+    },
+    {
+     "k": 7,
+     "n": 11227,
+     "median_shortfall": 0.0725,
+     "n_deep": 9004,
+     "median_shortfall_deep": 0.0725,
+     "mean_minutes": 77.3
+    },
+    {
+     "k": 8,
+     "n": 10701,
+     "median_shortfall": 0.0825,
+     "n_deep": 8584,
+     "median_shortfall_deep": 0.0825,
+     "mean_minutes": 88.16
+    }
+   ]
+  },
+  "PVGR": {
+   "rated_units": 149,
+   "median_of_unit_medians": 0.0575,
+   "units_shortfall_ge_0.10": 35,
+   "units_shortfall_le_-0.05": 3,
+   "curtailed_hsl_minus_output_mwh": 2033787.9,
+   "curtailed_adjusted_mwh": 1886919.7,
+   "release_events": 12191,
+   "release_median_shortfall": 0.0575,
+   "onset_events": 7716,
+   "onset_median_shortfall": 0.0425,
+   "placebo_events": 2963259,
+   "placebo_median_shortfall": 0.0025,
+   "release_lag_profile": [
+    {
+     "k": 2,
+     "n": 12191,
+     "median_shortfall": 0.0575,
+     "n_deep": 9862,
+     "median_shortfall_deep": 0.0575,
+     "mean_minutes": 19.33
+    },
+    {
+     "k": 3,
+     "n": 9793,
+     "median_shortfall": 0.0375,
+     "n_deep": 7830,
+     "median_shortfall_deep": 0.0325,
+     "mean_minutes": 28.43
+    },
+    {
+     "k": 4,
+     "n": 8384,
+     "median_shortfall": 0.0375,
+     "n_deep": 6662,
+     "median_shortfall_deep": 0.0325,
+     "mean_minutes": 37.41
+    },
+    {
+     "k": 5,
+     "n": 7387,
+     "median_shortfall": 0.0375,
+     "n_deep": 5828,
+     "median_shortfall_deep": 0.0275,
+     "mean_minutes": 46.24
+    },
+    {
+     "k": 6,
+     "n": 6638,
+     "median_shortfall": 0.0375,
+     "n_deep": 5202,
+     "median_shortfall_deep": 0.0325,
+     "mean_minutes": 55.2
+    },
+    {
+     "k": 7,
+     "n": 6029,
+     "median_shortfall": 0.0375,
+     "n_deep": 4699,
+     "median_shortfall_deep": 0.0325,
+     "mean_minutes": 64.68
+    },
+    {
+     "k": 8,
+     "n": 5557,
+     "median_shortfall": 0.0375,
+     "n_deep": 4318,
+     "median_shortfall_deep": 0.0275,
+     "mean_minutes": 73.62
+    }
+   ]
+  }
+ }
+}

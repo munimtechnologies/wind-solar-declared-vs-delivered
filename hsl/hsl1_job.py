@@ -12,6 +12,10 @@ Order:
     record plan_public_before_analysis = false with the plan's SHA-256 (amendment of 2027-01-01);
  4. pass 1 (days in date order), unit medians, pass 2 (adjusted curtailment), grade H1-H7 once.
 
+Job hsl1-v4 (2027-01-01) is hsl1-v3 re-run unchanged: hsl1-v3 was stopped from outside (SIGTERM,
+exit 143) about two minutes into pass 1 and wrote no results. The only change is progress logging
+so a later stop shows where it happened.
+
 Data: public, no login. MV2 of Munim, Inc. (mv2@munimtech.com). Made with AI agents working in
 MV2's name. Apache-2.0.
 
@@ -35,6 +39,7 @@ import sced_parse as sp  # noqa: E402
 import hsl1_core as h  # noqa: E402
 import prereg  # noqa: E402
 
+JOB = "hsl1-v4"
 LISTING_URL = "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13052"
 DOWNLOAD_URL = "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=%s"
 UA = prereg.UA
@@ -241,13 +246,21 @@ def main():
 
     fleet = h.Fleet()
     stamps = 0   # distinct SCED time stamps fed (reported: snapshots per day)
-    for day in sorted(have):
+    nrows = 0
+    for i, day in enumerate(sorted(have), 1):
         rows_d = read_compact(cache_path(cdir, day))
+        nrows += len(rows_d)
         stamps += len({r[0] for r in rows_d})
         fleet.feed_day(rows_d)
+        rows_d = None
+        if i % 25 == 0 or i == len(have):
+            log("pass 1:", i, "of", len(have), "days; rows", nrows, "units", len(fleet.units))
     rows, med = h.unit_stats(fleet)
-    for day in sorted(have):
+    log("unit stats:", len(rows), "units,", len(med), "rated")
+    for i, day in enumerate(sorted(have), 1):
         fleet.adjust_day(read_compact(cache_path(cdir, day)), med)
+        if i % 50 == 0 or i == len(have):
+            log("pass 2:", i, "of", len(have), "days")
     h.add_adjusted(rows, fleet)
     scores = h.score(fleet, rows)
     b, nb = h.brier(scores)
@@ -257,16 +270,16 @@ def main():
     write_csv(os.path.join(a.out_dir, "hsl1_units.csv"), rows)
     write_csv(os.path.join(a.out_dir, "hsl1_qse.csv"), qrows)
     write_csv(os.path.join(a.out_dir, "hsl1_months.csv"), rep["months"], ["month", "n", "median_gap_ratio"])
-    out = {"preregistration": "hsl-1", "plan": "docs/hsl1-plan.md", "plan_check": plan,
+    out = {"preregistration": "hsl-1", "plan": "docs/hsl1-plan.md", "job": JOB, "plan_check": plan,
            "started_utc": started, "finished_utc": dt.datetime.now(h.UTC).isoformat(), "data": data_note,
-           "days_fed": fleet.days, "units": len(rows), "rated_units": len(med),
+           "days_fed": fleet.days, "units": len(rows), "rated_units": len(med), "irr_rows_read": nrows,
            "snapshots_per_day": round(stamps / float(fleet.days), 1) if fleet.days else None,
            "predictions": scores, "brier": b, "brier_n": nb, "coin_brier": 0.25,
            "reported": {k: v for k, v in rep.items() if k != "months"}}
     with open(os.path.join(a.out_dir, "hsl1.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, default=str)
     word = {True: "held", False: "failed", None: "not scorable"}
-    lines = ["# hsl-1 results (machine-written)", "",
+    lines = ["# hsl-1 results (machine-written, job %s)" % JOB, "",
              "Days fed %d of %d sampled (%s to %s); IRR units %d, rated %d." % (
                  fleet.days, len(days), data_note["first_day"], data_note["last_day"], len(rows), len(med)),
              "Plan public before analysis: %s (plan SHA-256 %s)." % (
