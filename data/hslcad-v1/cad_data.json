@@ -1,0 +1,9 @@
+{
+ "sample": "fixed: every 5th operating day from 2024-01-24 (203 days), cached by the hsl-1 job",
+ "days_wanted": 203,
+ "days_cached": 203,
+ "era_split_day": "2025-12-05",
+ "days_era_A": 137,
+ "days_era_B": 66,
+ "missing": []
+}

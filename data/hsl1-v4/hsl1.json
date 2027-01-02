@@ -1,0 +1,118 @@
+{
+ "preregistration": "hsl-1",
+ "plan": "docs/hsl1-plan.md",
+ "job": "hsl1-v4",
+ "plan_check": {
+  "plan_url": "https://raw.githubusercontent.com/munimtechnologies/wind-solar-declared-vs-delivered/main/docs/hsl1-plan.md",
+  "token": "Pre-registration id: hsl-1.",
+  "token_in_local_plan": true,
+  "plan_sha256_local": "7643b29659d9258e7b3ed29f5a0cbf9d0b1c7d0a6e1591c4f548b03a16a00397",
+  "plan_public_before_analysis": true,
+  "public_matches_local": true,
+  "checked_utc": "2027-01-01T18:03:08.502725+00:00"
+ },
+ "started_utc": "2027-01-01T18:03:08.197017+00:00",
+ "finished_utc": "2027-01-01T18:07:32.381908+00:00",
+ "data": {
+  "sample": "fixed: every 5th operating day from 2024-01-24 (203 days), as drawn by hsl1-v1",
+  "postings_listed": null,
+  "days_wanted": 203,
+  "days_cached": 203,
+  "days_already_cached": 203,
+  "first_day": "2024-01-24",
+  "last_day": "2026-10-30",
+  "missing": [],
+  "errors": [],
+  "error_count": 0
+ },
+ "days_fed": 203,
+ "units": 734,
+ "rated_units": 701,
+ "irr_rows_read": 21642870,
+ "snapshots_per_day": 159.4,
+ "predictions": {
+  "H1": {
+   "value": 0.0025,
+   "n": 12116555,
+   "p_stated": 0.7,
+   "held": true
+  },
+  "H2": {
+   "value": 0.0014265335235378032,
+   "n": 701,
+   "p_stated": 0.5,
+   "held": false,
+   "units_high": 1
+  },
+  "H3": {
+   "value": 0.12729451229349448,
+   "n": 608,
+   "p_stated": 0.6,
+   "held": false
+  },
+  "H4": {
+   "value": 0.400764997696146,
+   "n": 701,
+   "p_stated": 0.6,
+   "held": false,
+   "top_units": 71
+  },
+  "H5": {
+   "value": 0.9966815273213039,
+   "n": 701,
+   "p_stated": 0.35,
+   "held": false,
+   "curtailed_mwh": 5488961.9,
+   "adjusted_mwh": 5470746.9
+  },
+  "H6": {
+   "value": 1.1380718172123137,
+   "n": 701,
+   "p_stated": 0.4,
+   "held": false,
+   "all_online_mwh": 6246832.8,
+   "curtailed_mwh": 5488961.9
+  },
+  "H7": {
+   "value": 0.0004997501249375312,
+   "n": 468,
+   "p_stated": 0.55,
+   "held": true,
+   "qses": 47,
+   "between_ss": 0.013453,
+   "null_mean": 0.002343,
+   "n_perm": 2000
+  }
+ },
+ "brier": 0.2207,
+ "brier_n": 7,
+ "coin_brier": 0.25,
+ "reported": {
+  "WIND": {
+   "rated_units": 396,
+   "snapshot_median_gap_ratio": 0.0025,
+   "median_of_unit_medians": 0.0025,
+   "units_gap_ge_0.10": 1,
+   "units_gap_le_-0.05": 0,
+   "declared_mwh_uncurtailed": 62214904.8,
+   "delivered_mwh_uncurtailed": 61917080.9,
+   "curtailed_hsl_minus_output_mwh": 3309384.7,
+   "curtailed_hsl_minus_base_point_mwh": 3387136.3,
+   "curtailed_adjusted_mwh": 3298111.0
+  },
+  "PVGR": {
+   "rated_units": 305,
+   "snapshot_median_gap_ratio": 0.0025,
+   "median_of_unit_medians": 0.0025,
+   "units_gap_ge_0.10": 0,
+   "units_gap_le_-0.05": 0,
+   "declared_mwh_uncurtailed": 35369308.5,
+   "delivered_mwh_uncurtailed": 35221450.7,
+   "curtailed_hsl_minus_output_mwh": 2179577.1,
+   "curtailed_hsl_minus_base_point_mwh": 2277672.1,
+   "curtailed_adjusted_mwh": 2172635.9
+  },
+  "overgen_share_of_curtailed_snapshots": 0.13086,
+  "wind_prc_term_avg_mw_uncurtailed_rdf1": 77.35
+ }
+}

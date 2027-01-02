@@ -1,0 +1,167 @@
+{
+ "preregistration": "hsl-3",
+ "plan": "docs/hsl3-plan.md",
+ "job": "hsl3-v1",
+ "plan_check": {
+  "plan_url": "https://raw.githubusercontent.com/munimtechnologies/wind-solar-declared-vs-delivered/main/docs/hsl3-plan.md",
+  "token": "Pre-registration id: hsl-3.",
+  "token_in_local_plan": true,
+  "plan_sha256_local": "514dce8a4e4abc63fff55910ac80d511a3140361a7f2b7d8ac481faee24886f8",
+  "plan_public_before_analysis": true,
+  "public_matches_local": true,
+  "checked_utc": "2027-01-01T18:21:55.525274+00:00"
+ },
+ "started_utc": "2027-01-01T18:21:55.347875+00:00",
+ "finished_utc": "2027-01-01T18:26:10.382938+00:00",
+ "data": {
+  "sample": "fixed: every 5th operating day from 2024-01-24 (203 days), cached by the hsl-1 job",
+  "days_wanted": 203,
+  "days_cached": 203,
+  "first_day": "2024-01-24",
+  "last_day": "2026-10-30",
+  "missing": []
+ },
+ "battery": {
+  "power_shares": [
+   0.02,
+   0.05,
+   0.1,
+   0.25,
+   0.5
+  ],
+  "hours": [
+   1.0,
+   2.0,
+   4.0
+  ],
+  "little": [
+   0.05,
+   2.0
+  ],
+  "big": [
+   0.5,
+   2.0
+  ],
+  "round_trip_efficiency": 0.85,
+  "cap_quantile": 0.99
+ },
+ "hsl2_check": {
+  "rated_units": 295,
+  "counted_mwh": 5175104.1,
+  "delivered_mwh": 4712152.7,
+  "published_rated_units": 295,
+  "published_counted_mwh": 5175104.1,
+  "published_adjusted_mwh": 4712152.6,
+  "matches_published_hsl2": true
+ },
+ "units_simulated": 295,
+ "unit_days": {
+  "counted": 15304,
+  "delivered": 14527
+ },
+ "full_days": {
+  "counted": 1176,
+  "delivered": 694
+ },
+ "predictions": {
+  "S1": {
+   "value": 0.12524761265251225,
+   "n": 295,
+   "p_stated": 0.45,
+   "held": false,
+   "counted_mwh": 5175104.1,
+   "delivered_mwh": 4712152.7,
+   "phantom_share": 0.08946,
+   "absorbed_share": 0.03579
+  },
+  "S2": {
+   "value": 0.11768765016496069,
+   "n": 295,
+   "p_stated": 0.5,
+   "held": false,
+   "little_mwh": 185218.0,
+   "big_mwh": 1573810.1
+  },
+  "S3": {
+   "value": -0.004163,
+   "n": 146,
+   "p_stated": 0.55,
+   "held": false,
+   "wind_share": 0.03764,
+   "solar_share": 0.0418,
+   "wind_units": 146,
+   "solar_units": 149
+  },
+  "S4": {
+   "value": 0.9705480807651069,
+   "n": 295,
+   "p_stated": 0.5,
+   "held": false,
+   "absorbed_counted_mwh": 190838.6,
+   "absorbed_delivered_mwh": 185218.0
+  },
+  "S5": {
+   "value": 0.04777311213602258,
+   "n": 14527,
+   "p_stated": 0.5,
+   "held": false,
+   "full_days": 694
+  },
+  "S6": {
+   "value": 0.11864406779661017,
+   "n": 295,
+   "p_stated": 0.4,
+   "held": false,
+   "units_ge_0_30": 35
+  }
+ },
+ "brier": 0.2358,
+ "brier_n": 6,
+ "coin_brier": 0.25,
+ "cadence": {
+  "days": 203,
+  "mean_stamps_per_day": 159.4,
+  "min_stamps": 92,
+  "max_stamps": 301,
+  "median_of_daily_median_gap_s": 900,
+  "days_with_gaps_over_400s": 141
+ },
+ "little_by_kind": [
+  {
+   "kind": "ALL",
+   "power_share": 0.05,
+   "hours": 2.0,
+   "units": 295,
+   "counted_mwh": 5175104.1,
+   "delivered_mwh": 4712152.7,
+   "absorbed_delivered_mwh": 185218.0,
+   "absorbed_counted_mwh": 190838.6,
+   "absorbed_share_of_counted": 0.03579,
+   "not_lost_share_of_counted": 0.12525
+  },
+  {
+   "kind": "WIND",
+   "power_share": 0.05,
+   "hours": 2.0,
+   "units": 146,
+   "counted_mwh": 3141316.2,
+   "delivered_mwh": 2825233.0,
+   "absorbed_delivered_mwh": 106340.4,
+   "absorbed_counted_mwh": 108422.7,
+   "absorbed_share_of_counted": 0.03385,
+   "not_lost_share_of_counted": 0.13447
+  },
+  {
+   "kind": "PVGR",
+   "power_share": 0.05,
+   "hours": 2.0,
+   "units": 149,
+   "counted_mwh": 2033787.9,
+   "delivered_mwh": 1886919.7,
+   "absorbed_delivered_mwh": 78877.6,
+   "absorbed_counted_mwh": 82415.9,
+   "absorbed_share_of_counted": 0.03878,
+   "not_lost_share_of_counted": 0.111
+  }
+ ]
+}

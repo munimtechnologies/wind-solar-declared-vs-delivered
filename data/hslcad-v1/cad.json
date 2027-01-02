@@ -1,0 +1,179 @@
+{
+ "preregistration": "hsl-cad",
+ "plan": "docs/cadence-plan.md",
+ "job": "hslcad-v1",
+ "plan_check": {
+  "plan_url": "https://raw.githubusercontent.com/munimtechnologies/wind-solar-declared-vs-delivered/main/docs/cadence-plan.md",
+  "token": "Pre-registration id: hsl-cad.",
+  "token_in_local_plan": true,
+  "plan_sha256_local": "2e616b2eaa01ae2293b65f92a9c5f64563ce64b7d28003f2b63c15aa3c5adc6b",
+  "plan_public_before_analysis": true,
+  "public_matches_local": true,
+  "checked_utc": "2027-01-01T21:16:14.992905+00:00"
+ },
+ "started_utc": "2027-01-01T20:25:18.788885+00:00",
+ "finished_utc": "2027-01-01T21:29:56.468648+00:00",
+ "data": {
+  "sample": "fixed: every 5th operating day from 2024-01-24 (203 days), cached by the hsl-1 job",
+  "days_wanted": 203,
+  "days_cached": 203,
+  "era_split_day": "2025-12-05",
+  "days_era_A": 137,
+  "days_era_B": 66,
+  "missing": []
+ },
+ "hsl2_check": {
+  "rated_units": 295,
+  "counted_mwh": 5175104.1,
+  "published_rated_units": 295,
+  "published_counted_mwh": 5175104.1,
+  "matches_published_hsl2": true
+ },
+ "measured": {
+  "k1_ratio": 0.99155,
+  "k1_units": 285,
+  "k2_ratio": 0.98488,
+  "k2_units": 285,
+  "k3_full": 0.0325,
+  "k3_thin": 0.0375,
+  "k3_n_full": 8485,
+  "k3_n_thin": 7602,
+  "k4_full": 0.0525,
+  "k4_thin": 0.0375,
+  "k4_n_full": 13480,
+  "k4_n_thin": 7602,
+  "k5_full": 0.82443,
+  "k5_thin": 0.93833,
+  "k5_units": 88
+ },
+ "checks": {
+  "K1": {
+   "value": 0.99155,
+   "n": 285,
+   "p_stated": 0.85,
+   "held": true
+  },
+  "K2": {
+   "value": 0.98488,
+   "n": 285,
+   "p_stated": 0.7,
+   "held": true
+  },
+  "K3": {
+   "value": 0.005,
+   "n": 7602,
+   "p_stated": 0.6,
+   "held": true,
+   "full_median": 0.0325,
+   "thin_median": 0.0375
+  },
+  "K4": {
+   "value": 0.015,
+   "n": 7602,
+   "p_stated": 0.4,
+   "held": false,
+   "full_k2_median": 0.0525,
+   "thin_k2_median": 0.0375
+  },
+  "K5": {
+   "value": 0.1139,
+   "n": 88,
+   "p_stated": 0.5,
+   "held": false,
+   "ratio_full": 0.82443,
+   "ratio_thin": 0.93833
+  }
+ },
+ "brier": 0.1365,
+ "brier_n": 5,
+ "coin_brier": 0.25,
+ "reported": {
+  "era_A_adjusted_over_counted_own_m": {
+   "ratio": 0.92296,
+   "units": 204,
+   "counted_mwh": 3019371.6,
+   "adjusted_mwh": 2786767.7
+  },
+  "era_B_adjusted_over_counted": {
+   "units": 88,
+   "counted_mwh": 1136305.7,
+   "adjusted_mwh_m_full": 936807.7,
+   "adjusted_mwh_m_thin": 1066228.0
+  },
+  "unit_median_agreement": {
+   "A_vs_B_thin": {
+    "units": 74,
+    "spearman": 0.741
+   },
+   "B_full_vs_B_thin": {
+    "units": 88,
+    "spearman": 0.6295
+   },
+   "A_vs_B_full": {
+    "units": 135,
+    "spearman": 0.4865
+   }
+  },
+  "rated_units_per_set": {
+   "A": 204,
+   "B": 178,
+   "Bt": 88
+  }
+ },
+ "eras": [
+  {
+   "set": "A (15-min, to 2025-12-04)",
+   "days": 137,
+   "mean_stamps_per_day": 96.0,
+   "units": 292,
+   "counted_mwh": 3303720.5,
+   "delivered_mwh": 3001598.4,
+   "delivered_over_counted": 0.90855,
+   "little_absorbed_mwh": 121642.9,
+   "little_absorbed_share_of_counted": 0.03682,
+   "little_not_lost_share": 0.12827,
+   "WIND_k2_events": 10097,
+   "WIND_k2_median_shortfall": 0.0475,
+   "WIND_k2_mean_minutes": 30.0,
+   "PVGR_k2_events": 5765,
+   "PVGR_k2_median_shortfall": 0.0675,
+   "PVGR_k2_mean_minutes": 30.0
+  },
+  {
+   "set": "B (5-min, from 2025-12-09)",
+   "days": 66,
+   "mean_stamps_per_day": 291.0,
+   "units": 291,
+   "counted_mwh": 1871383.6,
+   "delivered_mwh": 1710554.3,
+   "delivered_over_counted": 0.91406,
+   "little_absorbed_mwh": 63575.2,
+   "little_absorbed_share_of_counted": 0.03397,
+   "little_not_lost_share": 0.11991,
+   "WIND_k2_events": 7054,
+   "WIND_k2_median_shortfall": 0.0575,
+   "WIND_k2_mean_minutes": 9.8,
+   "PVGR_k2_events": 6426,
+   "PVGR_k2_median_shortfall": 0.0475,
+   "PVGR_k2_mean_minutes": 9.75
+  },
+  {
+   "set": "B thinned to 15-min",
+   "days": 66,
+   "mean_stamps_per_day": 96.0,
+   "units": 285,
+   "counted_mwh": 1855576.7,
+   "delivered_mwh": 1696220.9,
+   "delivered_over_counted": 0.91412,
+   "little_absorbed_mwh": 62614.2,
+   "little_absorbed_share_of_counted": 0.03374,
+   "little_not_lost_share": 0.11962,
+   "WIND_k2_events": 4230,
+   "WIND_k2_median_shortfall": 0.0475,
+   "WIND_k2_mean_minutes": 30.0,
+   "PVGR_k2_events": 3372,
+   "PVGR_k2_median_shortfall": 0.0325,
+   "PVGR_k2_mean_minutes": 30.0
+  }
+ ]
+}

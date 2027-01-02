@@ -1,0 +1,12 @@
+{
+ "sample": "fixed: every 5th operating day from 2024-01-24 (203 days), as drawn by hsl1-v1",
+ "postings_listed": null,
+ "days_wanted": 203,
+ "days_cached": 203,
+ "days_already_cached": 203,
+ "first_day": "2024-01-24",
+ "last_day": "2026-10-30",
+ "missing": [],
+ "errors": [],
+ "error_count": 0
+}

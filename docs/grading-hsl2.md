@@ -17,7 +17,7 @@ below is computed by hand except where marked "derived" (simple ratios of number
 | Release events | 29,342 (17,151 wind, 12,191 solar); needed >= 5,000 |
 | Placebo (nothing happened) | median 0.0075 wind (7.5 M triples), 0.0025 solar (3.0 M): the method gives about zero when nothing changes |
 | Events dropped for lack of a control | 704 release, 206 onset (small next to the events kept) |
-| **Cadence** | **159.4 SCED time stamps per day on average, not the ~288 that amendment A1 expected.** The lag profile agrees: E (k = 2) came a mean 21.7 min (wind) and 19.3 min (solar) after the last curtailed snapshot, so about 10 min per step, not 5. Graded rules are counted in snapshots and seconds and are unaffected; the reading "E is about 10 minutes after release" in the plan should be "about 20 minutes". Cause not yet known; job hsl3-v1 reports time stamps and gaps for every day. |
+| **Cadence** | **159.4 SCED time stamps per day on average, not the ~288 that amendment A1 expected.** The lag profile agrees: E (k = 2) came a mean 21.7 min (wind) and 19.3 min (solar) after the last curtailed snapshot, so about 10 min per step, not 5. Graded rules are counted in snapshots and seconds and are unaffected; the reading "E is about 10 minutes after release" in the plan should be "about 20 minutes". Cause not yet known; job hsl3-v1 reports time stamps and gaps for every day. (Resolved later the same day; see the note at the end.) |
 
 ## Predictions
 
@@ -70,6 +70,44 @@ allegation against any company.
 
 - hsl-1 (uncurtailed moments): job `hsl1-v3` was stopped from outside (exit 143) about two minutes
   into its analysis on 2027-01-01 and wrote no results; `hsl1-v4` re-runs it unchanged and was
-  still queued when this was graded. It is not graded here.
+  still queued when this was graded. It is not graded here. (Graded later the same day:
+  [docs/grading-hsl1.md](grading-hsl1.md).)
 - hsl-3 (pre-registered with this grade sheet, [docs/hsl3-plan.md](hsl3-plan.md)): how much of the
   counted curtailment is phantom, or would be absorbed by even a little storage at the unit.
+  (Graded later the same day: [docs/grading-hsl3.md](grading-hsl3.md).)
+
+## Later note (2027-01-01, after hsl-3 ran): the cadence, and what it does to points 1, 3 and 4
+
+The grades above stand; they count snapshots, as the plan said. What changes is how they read in
+minutes. The sample holds two regimes ([docs/cadence.md](cadence.md)): 137 days up to 2025-12-04
+with one time stamp per 15 minutes, and 66 days from 2025-12-09 (after ERCOT's RTC+B go-live) with
+one per 5 minutes. So "two snapshots after the last curtailed one" is about 30 minutes in the first
+group and about 10 minutes in the second, and the "about 20 minutes" above is their average, not a
+typical lag. In the 15-minute group the real end of a curtailment can also fall up to 15 minutes
+before the first uncurtailed snapshot.
+
+- Points 1, 2 and 5 are pooled over both lags. Whether the 5.25% median and the 8.9% correction
+  move with the lag is tested by hsl-cad ([docs/cadence-plan.md](cadence-plan.md), checks K4, K5).
+- Points 3 and 4 (the lag profile) mix lags at every k: for example, k = 2 in the 15-minute group
+  and k = 6 in the 5-minute group are both about 30 minutes. The readings "about 2 points of the
+  first reading is restart lag" and "the gap grows after release" are withdrawn until hsl-cad
+  reports the profile by minutes for each group separately.
+
+## Later note (2027-01-02, after hsl-cad was graded)
+
+hsl-cad ([docs/grading-hslcad.md](grading-hslcad.md)) settled both questions:
+
+- **Counted curtailed energy does not depend on the spacing** (K1 held: 0.99155), so the energy
+  base of point 5 stands.
+- **The shortfall depends on when it is read** (K4 failed): on the same 66 five-minute days the
+  graded reading is 5.25% at ~10 minutes and 3.75% at ~30 minutes. So the pooled 5.25% in point 1
+  is a mix of the two and is not one typical lag.
+- **The 8.9% correction is a range** (K5 failed): in era B, m_u read at ~30 minutes gives 6.2%,
+  read at ~10 minutes 17.6%; era A with its own m_u gives 7.7%. The 10-minute reading includes
+  units still ramping back (fleet medians fall from 5.25% to 2.75% for wind and 4.75% to 2.25% for
+  solar between 10 and 15 minutes), so the low end is the better estimate of headroom that was
+  never deliverable.
+- **The lag profile, now per era in minutes** (`data/hslcad-v1/cad_lags.csv`), restores the
+  withdrawn readings in corrected form: solar stays flat at about 2% from 15 to 40 minutes in era
+  B (restart lag is about the first 10 minutes), and wind's shortfall grows with time after
+  release in both eras (era A: 4.75% at 30 min to 12.25% at 120 min).

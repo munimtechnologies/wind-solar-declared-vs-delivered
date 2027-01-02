@@ -1,0 +1,4 @@
+set,days,mean_stamps_per_day,units,counted_mwh,delivered_mwh,delivered_over_counted,little_absorbed_mwh,little_absorbed_share_of_counted,little_not_lost_share,WIND_k2_events,WIND_k2_median_shortfall,WIND_k2_mean_minutes,PVGR_k2_events,PVGR_k2_median_shortfall,PVGR_k2_mean_minutes
+"A (15-min, to 2025-12-04)",137,96.0,292,3303720.5,3001598.4,0.90855,121642.9,0.03682,0.12827,10097,0.0475,30.0,5765,0.0675,30.0
+"B (5-min, from 2025-12-09)",66,291.0,291,1871383.6,1710554.3,0.91406,63575.2,0.03397,0.11991,7054,0.0575,9.8,6426,0.0475,9.75
+B thinned to 15-min,66,96.0,285,1855576.7,1696220.9,0.91412,62614.2,0.03374,0.11962,4230,0.0475,30.0,3372,0.0325,30.0
